@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     $res = $stmt->get_result();
 
     if ($row = $res->fetch_assoc()) {
-        $filePath = "../uploads/music/" . $row['file'];
+        $filePath = "uploads/music/" . $row['file'];
         if (!empty($row['file']) && file_exists($filePath)) {
             unlink($filePath);
         }
