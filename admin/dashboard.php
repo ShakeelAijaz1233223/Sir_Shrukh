@@ -57,6 +57,15 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
             --secondary-accent: #357ffa;
             --body-bg: #f4f7fe;
             --glass-white: rgba(255, 255, 255, 0.8);
+            --sidebar-width: 280px; /* Fixed variable for consistency */
+        }
+
+        /* Ensure 100% height and smooth rendering */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
@@ -81,10 +90,15 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 
         /* Sidebar Glassmorphism */
         .sidebar {
-            position: fixed; width: 280px; height: 100vh;
-            background: var(--sidebar-bg); padding: 30px 20px; 
-            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000;
+            position: fixed; 
+            width: var(--sidebar-width); 
+            height: 100vh;
+            background: var(--sidebar-bg); 
+            padding: 30px 20px; 
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            z-index: 1000;
             box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+            overflow-y: auto; /* Allow scrolling if menu is long */
         }
 
         .sidebar h2 { 
@@ -111,33 +125,43 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 
         /* Top Navbar Blur */
         .top-navbar {
-            position: fixed; left: 280px; right: 0; height: 80px;
-            background: var(--glass-white); backdrop-filter: blur(15px);
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 0 40px; z-index: 999; border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: fixed; 
+            left: var(--sidebar-width); 
+            right: 0; 
+            height: 80px;
+            background: var(--glass-white); 
+            backdrop-filter: blur(15px);
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 40px; 
+            z-index: 999; 
+            border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
-        .main-content { margin-left: 280px; padding: 120px 40px 40px; }
+        /* Main Content Scaling */
+        .main-content { 
+            margin-left: var(--sidebar-width); 
+            padding: 120px 40px 40px; 
+            min-height: 100vh;
+            width: calc(100% - var(--sidebar-width));
+        }
 
         /* Modern Cards */
         .card-stats {
             background: #fff; border: none; border-radius: 24px; padding: 30px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03); 
             transition: 0.4s; position: relative; overflow: hidden;
+            height: 100%; /* Ensures cards in a row match height */
         }
 
         .card-stats:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .card-stats::before {
-            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
-            opacity: 0.03;
-        }
-
-        .card-stats h2 { font-size: 32px; font-weight: 800; color: #1e1e2f; }
-        .card-stats p { letter-spacing: 1px; color: #8898aa !important; }
+        
+        .card-stats h2 { font-size: 32px; font-weight: 800; color: #1e1e2f; margin-bottom: 0; }
+        .card-stats p { letter-spacing: 1px; color: #8898aa !important; margin-bottom: 10px; }
 
         /* Swiper Design */
-        .swiper { padding: 20px 0 60px; }
+        .swiper { padding: 20px 0 60px; width: 100%; }
         .swiper-slide {
             border-radius: 22px; overflow: hidden;
             box-shadow: 0 15px 30px rgba(0,0,0,0.15); height: 280px;
@@ -149,11 +173,11 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 
         .mobile-toggle { display: none; font-size: 24px; cursor: pointer; color: var(--sidebar-bg); }
 
-        /* Mobile & Small Browser Fix (95%) */
+        /* Full Width and Responsive Adjustments */
         @media (max-width: 992px) {
-            .sidebar { left: -280px; }
+            .sidebar { left: calc(var(--sidebar-width) * -1); }
             .sidebar.active { left: 0; }
-            .main-content { margin-left: 0; padding: 110px 20px 40px; }
+            .main-content { margin-left: 0; width: 100%; padding: 110px 20px 40px; }
             .top-navbar { left: 0; padding: 0 20px; }
             .mobile-toggle { display: block; }
         }
@@ -161,7 +185,6 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 </head>
 
 <body>
-
     <div id="pageLoader">
         <div class="loader-ring"></div>
         <p class="mt-3 fw-bold text-muted text-uppercase" style="letter-spacing: 3px;">Harmonix Loading</p>
@@ -169,19 +192,21 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 
     <div class="sidebar" id="sidebar">
         <h2><i class="fa-solid fa-compact-disc fa-spin"></i> Sound Music</h2>
-        <a href="dashboard.php" class="active"><i class="fa-solid fa-grip"></i> Dashboard</a>
-        <a href="profile.php"><i class="fa-regular fa-user-circle"></i> Profile</a>
-        <a href="user.php"><i class="fa-solid fa-users-viewfinder"></i> Users</a>
-        <a href="Music_View.php"><i class="fa-solid fa-music"></i> Musics </a>
-        <a href="Video_View.php"><i class="fa-solid fa-play-cycle"></i> Videos </a>
-        <a href="albums_View.php"><i class="fa-solid fa-record-vinyl"></i> Albums</a>
-        <a href="settings.php"><i class="fa-solid fa-sliders"></i> Settings</a>
-        <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
-        <a href="add_albums.php"><i class="fa-solid fa-folder-plus"></i> Add Album</a>
-        <a href="add_music.php"><i class="fa-solid fa-cloud-arrow-up"></i> Add Music</a>
-        <a href="add_video.php"><i class="fa-solid fa-file-video"></i> Add Video</a>
-        <a href="admin_messages.php"><i class="fa-solid fa-envelope-open-text"></i> Messages</a>
-        <a href="logout.php" class="text-danger mt-4"><i class="fa-solid fa-power-off"></i> Sign Out</a>
+        <nav>
+            <a href="dashboard.php" class="active"><i class="fa-solid fa-grip"></i> Dashboard</a>
+            <a href="profile.php"><i class="fa-regular fa-user-circle"></i> Profile</a>
+            <a href="user.php"><i class="fa-solid fa-users-viewfinder"></i> Users</a>
+            <a href="Music_View.php"><i class="fa-solid fa-music"></i> Musics </a>
+            <a href="Video_View.php"><i class="fa-solid fa-play-cycle"></i> Videos </a>
+            <a href="albums_View.php"><i class="fa-solid fa-record-vinyl"></i> Albums</a>
+            <a href="settings.php"><i class="fa-solid fa-sliders"></i> Settings</a>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+            <a href="add_albums.php"><i class="fa-solid fa-folder-plus"></i> Add Album</a>
+            <a href="add_music.php"><i class="fa-solid fa-cloud-arrow-up"></i> Add Music</a>
+            <a href="add_video.php"><i class="fa-solid fa-file-video"></i> Add Video</a>
+            <a href="admin_messages.php"><i class="fa-solid fa-envelope-open-text"></i> Messages</a>
+            <a href="logout.php" class="text-danger mt-4"><i class="fa-solid fa-power-off"></i> Sign Out</a>
+        </nav>
     </div>
 
     <div class="top-navbar">
@@ -205,78 +230,75 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
     </div>
 
     <div class="main-content">
-        <div class="row mb-4">
-            <div class="col-12 gs-anim">
-                <h1 class="fw-bold" style="font-size: 2.5rem; color: #1e1e2f;">Performance Data</h1>
-                <p class="text-muted">Real-time statistics of your music platform content.</p>
+        <div class="container-fluid"> <div class="row mb-4">
+                <div class="col-12 gs-anim">
+                    <h1 class="fw-bold" style="font-size: 2.5rem; color: #1e1e2f;">Performance Data</h1>
+                    <p class="text-muted">Real-time statistics of your music platform content.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="row g-4 mb-5">
-            <div class="col-md-3 gs-anim">
-                <div class="card-stats">
-                    <p class="text-uppercase small fw-bold">Total Musics</p>
-                    <h2 class="counter"><?php echo $musicCount; ?></h2>
-                 
-                </div>
-            </div>
-            <div class="col-md-3 gs-anim">
-                <div class="card-stats">
-                    <p class="text-uppercase small fw-bold">Total Videos</p>
-                    <h2 class="counter"><?php echo $videoCount; ?></h2>
-           
-                </div>
-            </div>
-            <div class="col-md-3 gs-anim">
-                <div class="card-stats">
-                    <p class="text-uppercase small fw-bold">Total Albums</p>
-                    <h2 class="counter"><?php echo $albumCount; ?></h2>
-                   
-                </div>
-            </div>
-            <div class="col-md-3 gs-anim">
-                <div class="card-stats">
-                    <p class="text-uppercase small fw-bold">Active Users</p>
-                    <h2 class="counter"><?php echo $userCount; ?></h2>
-                    
-                </div>
-            </div>
-        </div>
-
-        <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-bolt me-2 text-warning"></i> Recent Music Releases</h3>
-        <div class="swiper mySwiper gs-anim">
-            <div class="swiper-wrapper">
-                <?php while($row = mysqli_fetch_assoc($musicList)) { ?>
-                    <div class="swiper-slide">
-                        <img src="<?php echo getImagePath($row['cover_image'], 'music_covers'); ?>" alt="Music">
+            <div class="row g-4 mb-5">
+                <div class="col-xl-3 col-md-6 gs-anim">
+                    <div class="card-stats">
+                        <p class="text-uppercase small fw-bold">Total Musics</p>
+                        <h2 class="counter"><?php echo $musicCount; ?></h2>
                     </div>
-                <?php } ?>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-
-        <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-fire me-2 text-danger"></i> Latest Video Premieres</h3>
-        <div class="swiper mySwiper gs-anim">
-            <div class="swiper-wrapper">
-                <?php while($row = mysqli_fetch_assoc($videoList)) { ?>
-                    <div class="swiper-slide">
-                        <img src="<?php echo getImagePath($row['thumbnail'], 'video_thumbnails'); ?>" alt="Video">
+                </div>
+                <div class="col-xl-3 col-md-6 gs-anim">
+                    <div class="card-stats">
+                        <p class="text-uppercase small fw-bold">Total Videos</p>
+                        <h2 class="counter"><?php echo $videoCount; ?></h2>
                     </div>
-                <?php } ?>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-
-        <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-layer-group me-2 text-success"></i> New Album Entries</h3>
-        <div class="swiper mySwiper gs-anim">
-            <div class="swiper-wrapper">
-                <?php while($row = mysqli_fetch_assoc($albumList)) { ?>
-                    <div class="swiper-slide">
-                        <img src="<?php echo getImagePath($row['cover'], 'albums'); ?>" alt="Album">
+                </div>
+                <div class="col-xl-3 col-md-6 gs-anim">
+                    <div class="card-stats">
+                        <p class="text-uppercase small fw-bold">Total Albums</p>
+                        <h2 class="counter"><?php echo $albumCount; ?></h2>
                     </div>
-                <?php } ?>
+                </div>
+                <div class="col-xl-3 col-md-6 gs-anim">
+                    <div class="card-stats">
+                        <p class="text-uppercase small fw-bold">Active Users</p>
+                        <h2 class="counter"><?php echo $userCount; ?></h2>
+                    </div>
+                </div>
             </div>
-            <div class="swiper-pagination"></div>
+
+            <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-bolt me-2 text-warning"></i> Recent Music Releases</h3>
+            <div class="swiper mySwiper gs-anim">
+                <div class="swiper-wrapper">
+                    <?php while($row = mysqli_fetch_assoc($musicList)) { ?>
+                        <div class="swiper-slide">
+                            <img src="<?php echo getImagePath($row['cover_image'], 'music_covers'); ?>" alt="Music">
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-fire me-2 text-danger"></i> Latest Video Premieres</h3>
+            <div class="swiper mySwiper gs-anim">
+                <div class="swiper-wrapper">
+                    <?php while($row = mysqli_fetch_assoc($videoList)) { ?>
+                        <div class="swiper-slide">
+                            <img src="<?php echo getImagePath($row['thumbnail'], 'video_thumbnails'); ?>" alt="Video">
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <h3 class="fw-bold mb-4 gs-anim"><i class="fa fa-layer-group me-2 text-success"></i> New Album Entries</h3>
+            <div class="swiper mySwiper gs-anim">
+                <div class="swiper-wrapper">
+                    <?php while($row = mysqli_fetch_assoc($albumList)) { ?>
+                        <div class="swiper-slide">
+                            <img src="<?php echo getImagePath($row['cover'], 'albums'); ?>" alt="Album">
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
         </div>
     </div>
 
@@ -292,12 +314,11 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
                 duration: 0.8, 
                 onComplete: () => {
                     document.getElementById('pageLoader').style.display = 'none';
-                    // Content reveal animation
                     gsap.from(".gs-anim", {
-                        y: 50,
+                        y: 30,
                         opacity: 0,
                         duration: 0.8,
-                        stagger: 0.2,
+                        stagger: 0.15,
                         ease: "power3.out"
                     });
                 }
@@ -313,11 +334,11 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
             const target = +counter.innerText;
             let count = 0;
             const updateCount = () => {
-                const inc = target / 100;
+                const inc = target / 60; // Faster update for 100% feel
                 if (count < target) {
                     count += inc;
                     counter.innerText = Math.ceil(count);
-                    setTimeout(updateCount, 20);
+                    setTimeout(updateCount, 15);
                 } else {
                     counter.innerText = target;
                 }
@@ -327,14 +348,15 @@ $userName = !empty($userData['name']) ? $userData['name'] : 'Admin';
 
         // Initialize Swiper
         new Swiper(".mySwiper", {
-            slidesPerView: 1.5,
-            spaceBetween: 25,
-            autoplay: { delay: 3500, disableOnInteraction: false },
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            autoplay: { delay: 4000, disableOnInteraction: false },
             pagination: { el: ".swiper-pagination", clickable: true },
             breakpoints: {
-                640: { slidesPerView: 2.5 },
-                1024: { slidesPerView: 4.5 },
-                1440: { slidesPerView: 5.5 }
+                576: { slidesPerView: 2.2 },
+                768: { slidesPerView: 3.2 },
+                1200: { slidesPerView: 4.5 },
+                1600: { slidesPerView: 5.5 }
             }
         });
     </script>
