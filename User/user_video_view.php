@@ -259,7 +259,7 @@ footer {
             <div class="card video-card" data-title="<?php echo strtolower($title); ?>">
                 <div class="media-wrapper">
                     <video id="vid-<?php echo $id; ?>" preload="metadata" loop muted playsinline>
-                        <source src="../admin/uploads/videos/<?php echo $file; ?>" type="video/mp4">
+                        <source src="../admin/uploads/videos/ <?php echo $file; ?>" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <button class="play-overlay" onclick="togglePlay('<?php echo $id; ?>', this)">
