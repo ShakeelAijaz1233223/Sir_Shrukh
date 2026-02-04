@@ -307,3 +307,24 @@ if (isset($_POST['upload'])) {
 </body>
 
 </html>
+
+
+
+<!--
+        :root {
+            --accent-color: #e14eca;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 10px;
+        }  -->
